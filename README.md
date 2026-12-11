@@ -1,7 +1,7 @@
 # Лаб 13 — Автомат тест үүсгэлт: Pynguin, Hypothesis, LLM
 
-- **Овог нэр:** __NAME__
-- **Оюутны код:** __STUDENT_ID__
+- **Овог нэр:** S.Odgerel
+- **Оюутны код:** B232270099
 
 ```
 $ python3 --version
