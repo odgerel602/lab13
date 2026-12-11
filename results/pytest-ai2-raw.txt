@@ -1,0 +1,101 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\Surface\Downloads\starter 1\starter
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 68 items
+
+tests_ai2\test_calc.py ....................F............................ [ 72%]
+.......FF..........                                                      [100%]
+
+================================== FAILURES ===================================
+______________ test_gpa_is_average_of_grade_points[scores4-3.5] _______________
+
+scores = [89.99, 79.99], expected = 3.5
+
+    @pytest.mark.parametrize(
+        "scores, expected",
+        [
+            ([95], 4.0),
+            ([95, 85], 3.5),
+            ([90, 80, 70, 60, 0], 2.0),  # A, B, C, D, F -> 4, 3, 2, 1, 0
+            ([0, 0], 0.0),
+            ([89.99, 79.99], 3.5),
+            ([100, 59.99], 2.0),
+        ],
+    )
+    def test_gpa_is_average_of_grade_points(scores, expected):
+>       assert calc.gpa(scores) == pytest.approx(expected)
+E       assert 2.5 == 3.5 ± 3.5e-06
+E         
+E         comparison failed
+E         Obtained: 2.5
+E         Expected: 3.5 ± 3.5e-06
+
+tests_ai2\test_calc.py:54: AssertionError
+________ test_total_score_component_out_of_range_raises[lab-above-40] _________
+
+att = 0, lab = 41, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            pytest.param(11, 0, 0, 0, 0, id="attendance-above-10"),
+            pytest.param(-1, 0, 0, 0, 0, id="attendance-negative"),
+            pytest.param(0, 41, 0, 0, 0, id="lab-above-40"),
+            pytest.param(0, 50, 0, 0, 0, id="lab-at-50"),
+            pytest.param(0, -1, 0, 0, 0, id="lab-negative"),
+            pytest.param(0, 0, 11, 0, 0, id="quiz1-above-10"),
+            pytest.param(0, 0, -1, 0, 0, id="quiz1-negative"),
+            pytest.param(0, 0, 0, 11, 0, id="quiz2-above-10"),
+            pytest.param(0, 0, 0, -1, 0, id="quiz2-negative"),
+            pytest.param(0, 0, 0, 0, 31, id="exam-above-30"),
+            pytest.param(0, 0, 0, 0, -1, id="exam-negative"),
+        ],
+    )
+    def test_total_score_component_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc.py:165: Failed
+__________ test_total_score_component_out_of_range_raises[lab-at-50] __________
+
+att = 0, lab = 50, quiz1 = 0, quiz2 = 0, exam = 0
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            pytest.param(11, 0, 0, 0, 0, id="attendance-above-10"),
+            pytest.param(-1, 0, 0, 0, 0, id="attendance-negative"),
+            pytest.param(0, 41, 0, 0, 0, id="lab-above-40"),
+            pytest.param(0, 50, 0, 0, 0, id="lab-at-50"),
+            pytest.param(0, -1, 0, 0, 0, id="lab-negative"),
+            pytest.param(0, 0, 11, 0, 0, id="quiz1-above-10"),
+            pytest.param(0, 0, -1, 0, 0, id="quiz1-negative"),
+            pytest.param(0, 0, 0, 11, 0, id="quiz2-above-10"),
+            pytest.param(0, 0, 0, -1, 0, id="quiz2-negative"),
+            pytest.param(0, 0, 0, 0, 31, id="exam-above-30"),
+            pytest.param(0, 0, 0, 0, -1, id="exam-negative"),
+        ],
+    )
+    def test_total_score_component_out_of_range_raises(att, lab, quiz1, quiz2, exam):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc.py:165: Failed
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.8-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-raw.json
+=========================== short test summary info ===========================
+FAILED tests_ai2/test_calc.py::test_gpa_is_average_of_grade_points[scores4-3.5]
+FAILED tests_ai2/test_calc.py::test_total_score_component_out_of_range_raises[lab-above-40]
+FAILED tests_ai2/test_calc.py::test_total_score_component_out_of_range_raises[lab-at-50]
+======================== 3 failed, 65 passed in 4.29s =========================

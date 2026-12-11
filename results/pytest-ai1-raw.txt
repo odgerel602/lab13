@@ -1,0 +1,76 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\Surface\Downloads\starter 1\starter
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 73 items
+
+tests_ai1\test_calc.py ................................................. [ 67%]
+..........FF............                                                 [100%]
+
+================================== FAILURES ===================================
+____________________ test_total_score_out_of_range[args3] _____________________
+
+args = (5, 41, 5, 5, 15)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            (-1, 20, 5, 5, 15),     # att below
+            (11, 20, 5, 5, 15),     # att above
+            (5, -1, 5, 5, 15),      # lab below
+            (5, 41, 5, 5, 15),      # lab above (spec max 40)
+            (5, 50, 5, 5, 15),      # lab well above spec
+            (5, 20, -1, 5, 15),     # quiz1 below
+            (5, 20, 11, 5, 15),     # quiz1 above
+            (5, 20, 5, -1, 15),     # quiz2 below
+            (5, 20, 5, 11, 15),     # quiz2 above
+            (5, 20, 5, 5, -1),      # exam below
+            (5, 20, 5, 5, 31),      # exam above
+        ],
+    )
+    def test_total_score_out_of_range(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1\test_calc.py:122: Failed
+____________________ test_total_score_out_of_range[args4] _____________________
+
+args = (5, 50, 5, 5, 15)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            (-1, 20, 5, 5, 15),     # att below
+            (11, 20, 5, 5, 15),     # att above
+            (5, -1, 5, 5, 15),      # lab below
+            (5, 41, 5, 5, 15),      # lab above (spec max 40)
+            (5, 50, 5, 5, 15),      # lab well above spec
+            (5, 20, -1, 5, 15),     # quiz1 below
+            (5, 20, 11, 5, 15),     # quiz1 above
+            (5, 20, 5, -1, 15),     # quiz2 below
+            (5, 20, 5, 11, 15),     # quiz2 above
+            (5, 20, 5, 5, -1),      # exam below
+            (5, 20, 5, 5, 31),      # exam above
+        ],
+    )
+    def test_total_score_out_of_range(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1\test_calc.py:122: Failed
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.8-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai1-raw.json
+=========================== short test summary info ===========================
+FAILED tests_ai1/test_calc.py::test_total_score_out_of_range[args3] - Failed:...
+FAILED tests_ai1/test_calc.py::test_total_score_out_of_range[args4] - Failed:...
+======================== 2 failed, 71 passed in 6.61s =========================
