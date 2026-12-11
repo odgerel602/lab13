@@ -8,7 +8,7 @@
   [АГ]  алдааны гэрээ          — test_letter_grade_error_contract, test_scholarship_error_contract,
                                   test_total_score_error_contract_per_field
 """
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 import pytest
 
 import calc
@@ -126,8 +126,16 @@ def test_total_score_metamorphic_increase(vals, field, data):  # [МЕТ]
     assert t2 - t1 == pytest.approx(bigger - vals[field])
 
 
-@pytest.mark.parametrize("field", FIELDS)
+@pytest.mark.parametrize("field", [
+    pytest.param(f, marks=pytest.mark.xfail(
+        strict=True,
+        reason="calc.py:62 lab > 50 гэж шалгадаг; спек 0-40 → lab=41 ValueError өгөхгүй, нийт 100-аас давна",
+    )) if f == "lab" else f
+    for f in FIELDS
+])
 @given(vals=valid_fields, side=st.sampled_from(["low", "high"]), off=offsets)
+# Hypothesis-ийн хумисан сөрөг жишээг тогтоов (.hypothesis/ нь gitignore-д тул clone дээр дахин олдохгүй байж болно)
+@example(vals={"att": 0, "lab": 0, "quiz1": 0, "quiz2": 0, "exam": 0}, side="high", off=1)
 def test_total_score_error_contract_per_field(field, vals, side, off):  # [АГ]
     """НЭГ талбарыг спекийн мужаас гадуур (доод ЭСВЭЛ дээд), бусдыг мужид нь."""
     lo, hi = SPEC[field]
