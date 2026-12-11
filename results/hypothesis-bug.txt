@@ -1,0 +1,53 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\Surface\Downloads\starter 1\starter
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 16 items
+
+tests_hypothesis\test_properties.py ............F...                     [100%]
+
+================================== FAILURES ===================================
+_______________ test_total_score_error_contract_per_field[lab] ________________
+
+field = 'lab'
+
+    @pytest.mark.parametrize("field", FIELDS)
+>   @given(vals=valid_fields, side=st.sampled_from(["low", "high"]), off=offsets)
+                   ^^^^^^^^
+
+tests_hypothesis\test_properties.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+field = 'lab', vals = {'att': 0, 'exam': 0, 'lab': 0, 'quiz1': 0, ...}
+side = 'high', off = 1
+
+    @pytest.mark.parametrize("field", FIELDS)
+    @given(vals=valid_fields, side=st.sampled_from(["low", "high"]), off=offsets)
+    def test_total_score_error_contract_per_field(field, vals, side, off):  # [АГ]
+        """НЭГ талбарыг спекийн мужаас гадуур (доод ЭСВЭЛ дээд), бусдыг мужид нь."""
+        lo, hi = SPEC[field]
+        bad = lo - off if side == "low" else hi + off
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_error_contract_per_field(
+E           field='lab',
+E           vals={'att': 0,
+E               'lab': 0,
+E               'quiz1': 0,
+E               'quiz2': 0,
+E               'exam': 0},  # or any other generated value
+E           side='high',
+E           off=1,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               C:\Users\Surface\Downloads\starter 1\starter\calc.py:64
+
+tests_hypothesis\test_properties.py:135: Failed
+================================= Hypothesis ==================================
+`git apply .hypothesis\patches\2026-12-11--a9f3810e.patch` to add failing test cases to your code.
+=========================== short test summary info ===========================
+FAILED tests_hypothesis/test_properties.py::test_total_score_error_contract_per_field[lab]
+======================== 1 failed, 15 passed in 17.76s ========================
